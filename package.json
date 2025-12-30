@@ -1,0 +1,21 @@
+{
+  "name": "dev-work-miniapp",
+  "version": "1.0.0",
+  "description": "研发一站式平台小程序",
+  "main": "main.js",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "build:mp-weixin": "uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "vue": "^3.3.4"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "^3.0.0",
+    "@dcloudio/uni-app": "^3.0.0",
+    "@dcloudio/uni-cli-shared": "^3.0.0",
+    "@dcloudio/uni-mp-weixin": "^3.0.0",
+    "vite": "^4.5.0"
+  }
+}
+

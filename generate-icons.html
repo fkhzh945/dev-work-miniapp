@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabBar 图标生成器</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .icon-group {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        .icon-group h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .preview {
+            display: flex;
+            gap: 20px;
+            margin: 15px 0;
+            align-items: center;
+        }
+        canvas {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #5568d3;
+        }
+        .btn:active {
+            background: #4456c2;
+        }
+        .info {
+            color: #666;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        .generate-all {
+            background: #4cd964;
+            padding: 15px 30px;
+            font-size: 16px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .generate-all:hover {
+            background: #3aa54c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 TabBar 图标生成器</h1>
+        <p class="subtitle">为小程序生成 81x81px 的 PNG 图标</p>
+
+        <div class="icon-group">
+            <h3>首页图标</h3>
+            <div class="preview">
+                <canvas id="home-normal" width="81" height="81"></canvas>
+                <canvas id="home-active" width="81" height="81"></canvas>
+            </div>
+            <button class="btn" onclick="downloadIcon('home', 'normal')">下载未选中</button>
+            <button class="btn" onclick="downloadIcon('home', 'active')">下载选中</button>
+            <p class="info">文件名: home.png / home-active.png</p>
+        </div>
+
+        <div class="icon-group">
+            <h3>产品图标</h3>
+            <div class="preview">
+                <canvas id="product-normal" width="81" height="81"></canvas>
+                <canvas id="product-active" width="81" height="81"></canvas>
+            </div>
+            <button class="btn" onclick="downloadIcon('product', 'normal')">下载未选中</button>
+            <button class="btn" onclick="downloadIcon('product', 'active')">下载选中</button>
+            <p class="info">文件名: product.png / product-active.png</p>
+        </div>
+
+        <div class="icon-group">
+            <h3>项目图标</h3>
+            <div class="preview">
+                <canvas id="project-normal" width="81" height="81"></canvas>
+                <canvas id="project-active" width="81" height="81"></canvas>
+            </div>
+            <button class="btn" onclick="downloadIcon('project', 'normal')">下载未选中</button>
+            <button class="btn" onclick="downloadIcon('project', 'active')">下载选中</button>
+            <p class="info">文件名: project.png / project-active.png</p>
+        </div>
+
+        <div class="icon-group">
+            <h3>我的图标</h3>
+            <div class="preview">
+                <canvas id="profile-normal" width="81" height="81"></canvas>
+                <canvas id="profile-active" width="81" height="81"></canvas>
+            </div>
+            <button class="btn" onclick="downloadIcon('profile', 'normal')">下载未选中</button>
+            <button class="btn" onclick="downloadIcon('profile', 'active')">下载选中</button>
+            <p class="info">文件名: profile.png / profile-active.png</p>
+        </div>
+
+        <button class="btn generate-all" onclick="downloadAll()">📦 一键下载所有图标</button>
+        <p class="info" style="margin-top: 15px;">
+            <strong>使用说明：</strong><br>
+            1. 点击"一键下载所有图标"按钮，会自动下载所有8个图标文件<br>
+            2. 将下载的图标文件移动到项目的 <code>src/static/tabbar/</code> 目录<br>
+            3. 重新构建项目即可看到图标效果
+        </p>
+    </div>
+
+    <script>
+        const icons = {
+            home: {
+                path: 'M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15',
+                viewBox: '0 0 24 24'
+            },
+            product: {
+                path: 'M21 16V8C21 7.46957 20.7893 6.96086 20.4142 6.58579C20.0391 6.21071 19.5304 6 19 6H5C4.46957 6 3.96086 6.21071 3.58579 6.58579C3.21071 6.96086 3 7.46957 3 8V16C3 16.5304 3.21071 17.0391 3.58579 17.4142C3.96086 17.7893 4.46957 18 5 18H19C19.5304 18 20.0391 17.7893 20.4142 17.4142C20.7893 17.0391 21 16.5304 21 16ZM3 10H21M7 14H7.01',
+                viewBox: '0 0 24 24'
+            },
+            project: {
+                path: 'M7 8H17C17.5523 8 18 8.44772 18 9V15C18 15.5523 17.5523 16 17 16H7C6.44772 16 6 15.5523 6 15V9C6 8.44772 6.44772 8 7 8Z',
+                viewBox: '0 0 24 24'
+            },
+            profile: {
+                path: 'M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z',
+                viewBox: '0 0 24 24'
+            }
+        };
+
+        const colors = {
+            normal: '#8c8c8c',
+            active: '#667eea'
+        };
+
+        function drawIcon(canvasId, iconName, state) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            const icon = icons[iconName];
+            const color = colors[state];
+            
+            // 清空画布
+            ctx.clearRect(0, 0, 81, 81);
+            
+            // 计算缩放和居中（viewBox: 0 0 24 24）
+            const viewBoxSize = 24;
+            const scale = Math.min(81 / viewBoxSize, 81 / viewBoxSize) * 0.7;
+            const offsetX = (81 - viewBoxSize * scale) / 2;
+            const offsetY = (81 - viewBoxSize * scale) / 2;
+            
+            // 绘制图标
+            ctx.save();
+            ctx.translate(offsetX, offsetY);
+            ctx.scale(scale, scale);
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            // 使用 SVG 转 Canvas 的方法
+            const img = new Image();
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="${icon.path}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`;
+            const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+            
+            img.onload = () => {
+                ctx.drawImage(img, 0, 0, viewBoxSize, viewBoxSize);
+                URL.revokeObjectURL(url);
+            };
+            img.onerror = () => {
+                console.error('Failed to load SVG for', iconName);
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+            ctx.restore();
+        }
+
+        function downloadIcon(iconName, state) {
+            const canvas = document.getElementById(`${iconName}-${state}`);
+            const filename = state === 'active' ? `${iconName}-active.png` : `${iconName}.png`;
+            
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        function downloadAll() {
+            const iconNames = ['home', 'product', 'project', 'profile'];
+            const states = ['normal', 'active'];
+            
+            let delay = 0;
+            iconNames.forEach(iconName => {
+                states.forEach(state => {
+                    setTimeout(() => {
+                        downloadIcon(iconName, state);
+                    }, delay);
+                    delay += 200; // 延迟200ms，避免浏览器阻止多个下载
+                });
+            });
+        }
+
+        // 初始化绘制所有图标
+        window.onload = () => {
+            const iconNames = ['home', 'product', 'project', 'profile'];
+            const states = ['normal', 'active'];
+            
+            iconNames.forEach(iconName => {
+                states.forEach(state => {
+                    drawIcon(`${iconName}-${state}`, iconName, state);
+                });
+            });
+        };
+    </script>
+</body>
+</html>
+
